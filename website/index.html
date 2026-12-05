@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Future-driven Motion Streaming for responsive motion generation, spatial control, and human interaction.">
+  <title>Motion Streaming Needs Less History | FMS</title>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="main.js?v=6" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="FMS home">FMS<span>Future-driven Motion Streaming</span></a>
+      <div class="nav-links">
+        <a href="#method">Method</a>
+        <a href="#generation">Generation</a>
+        <a href="#control">Control</a>
+        <a href="#interaction">Interaction</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero wrap">
+      <p class="eyebrow hero-eyebrow">Future-driven Motion Streaming</p>
+      <h1>Motion Streaming<br>Needs <span>Less History</span></h1>
+      <p class="paper-subtitle">A Future-Driven Model for Real-Time Responsive<br class="desktop-break"> Human Motion and Interaction Generation</p>
+      <div class="hero-links">
+        <a class="button button-primary" href="#demo">Watch the demo</a>
+        <a class="button button-secondary" href="#method">Method overview</a>
+        <a class="button button-secondary" href="https://github.com/Shadow-Dream/FMS" target="_blank" rel="noopener">Code</a>
+        <a class="button button-secondary" href="arxiv.pdf" target="_blank" rel="noopener">Paper</a>
+      </div>
+      <figure class="teaser">
+        <a href="assets/figures/teaser.png" target="_blank" rel="noopener" aria-label="Open the teaser at full resolution">
+          <img src="assets/figures/teaser.png" width="2800" height="748" fetchpriority="high" alt="FMS supports waypoint, trajectory, pose, scene, and partner control. Future refinement carries motion across streaming updates.">
+        </a>
+      </figure>
+      <figure class="case-player demo-player" id="demo">
+        <figcaption class="player-bar"><span>Project demo</span><span>6 min 29 sec</span></figcaption>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/videos/project-demo.jpg" aria-label="Full FMS project demo">
+          <source src="assets/videos/project-demo.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+
+    <section class="section wrap" id="method" aria-labelledby="method-heading">
+      <div class="streaming-intro">
+        <p class="eyebrow">The conceptual foundation</p>
+        <h2 id="method-heading">Method</h2>
+        <p class="streaming-thesis"><strong>History extension</strong> and <strong>future refinement</strong> are two views of the same streaming update.</p>
+        <div class="prose">
+          <p>Either view supports streaming on its own. History extension predicts a continuation from executed motion. Future refinement revises the previous forecast over the same upcoming times.</p>
+        </div>
+        <figure class="streaming-figure">
+          <picture>
+            <source media="(max-width: 720px)" srcset="assets/figures/streaming-views-centered-mobile.png" width="780" height="616">
+            <img src="assets/figures/streaming-views-centered.png" width="2000" height="660" loading="lazy" decoding="async" alt="In the lower row, history extension predicts the executed token from the current history. Future refinement goes from the earlier forecast in the upper row to the executed token and updated future in the lower row. The dashed outlines overlap around the shared executed token.">
+          </picture>
+          <figcaption>As history grows, each new history-based prediction gives a correction to the previous forecast for the same future frame.</figcaption>
+        </figure>
+      </div>
+      <section class="method-topic" aria-labelledby="architecture-heading">
+        <div class="section-intro method-intro">
+          <h3 id="architecture-heading">Model architecture</h3>
+          <div class="prose">
+            <p>The A³VAE encodes absolute-coordinate motion into latent tokens. A causal Diffusion Forcing Transformer uses motion history, text, and spatial controls to predict future latents, which the VAE decodes into motion.</p>
+          </div>
+        </div>
+        <figure class="paper-figure">
+          <a href="assets/figures/model-architecture.png" target="_blank" rel="noopener" aria-label="Open the model architecture figure at full resolution">
+            <img src="assets/figures/model-architecture.png" width="2801" height="1058" loading="lazy" decoding="async" alt="FMS encodes absolute-coordinate motion with a causal encoder, denoises future latents with a controllable diffusion transformer, and reconstructs the motion with a causal decoder.">
+          </a>
+        </figure>
+      </section>
+      <section class="method-topic" aria-labelledby="streaming-paradigm-heading">
+        <div class="section-intro method-intro">
+          <h3 id="streaming-paradigm-heading">Streaming paradigm</h3>
+          <div class="prose">
+            <p>At each update, FMS re-encodes the available history and retained forecast. It refines the future under the latest conditions, executes the leading frames, and carries the rest into the next update.</p>
+          </div>
+        </div>
+        <figure class="paper-figure">
+          <a href="assets/figures/streaming-paradigm.png" target="_blank" rel="noopener" aria-label="Open the streaming paradigm figure at full resolution">
+            <img src="assets/figures/streaming-paradigm.png" width="2801" height="1003" loading="lazy" decoding="async" alt="The timeline illustrates initialization, history extension, variable windows, future refinement, and control across streaming rounds. A detailed panel shows the encode, denoise, and decode steps within one update.">
+          </a>
+        </figure>
+      </section>
+      <section class="method-topic" aria-labelledby="future-control-heading">
+        <div class="section-intro method-intro">
+          <h3 id="future-control-heading">Future-driven control</h3>
+          <div class="prose">
+            <p>At each update, FMS measures the distance from decoded joints to their targets at the specified times. Test-time optimization updates the future latents before the leading frames are executed and the remaining forecast is carried forward.</p>
+          </div>
+        </div>
+        <figure class="streaming-figure">
+          <picture>
+            <source media="(max-width: 720px)" srcset="assets/figures/future-control-update-mobile.png" width="780" height="710">
+            <img src="assets/figures/future-control-update.png" width="2000" height="610" loading="lazy" decoding="async" alt="Three streaming updates advance along one time axis. A timed joint target stays at the same motion time as its predicted joint position is optimized in earlier windows, until that frame is executed.">
+          </picture>
+          <figcaption>Overlapping forecasts let FMS refine motion toward a timed joint target over several updates before it reaches execution.</figcaption>
+        </figure>
+      </section>
+      <div class="adaptation-layout method-adaptation">
+        <div class="adaptation-copy">
+          <h3>Adapting the motion model</h3>
+          <p>The absolute-coordinate A³VAE represents motion and spatial targets in a shared frame. Task adaptation adds scene and object observations for human–scene interaction, or the observed partner’s motion for human–human interaction.</p>
+        </div>
+        <figure class="paper-figure adaptation-figure">
+          <a href="assets/figures/adaptation.png" target="_blank" rel="noopener" aria-label="Open the adaptation diagram at full resolution">
+            <img src="assets/figures/adaptation.png" alt="The shared motion model adapts to scene geometry and to the motion of an observed partner." width="2800" height="1915" loading="lazy">
+          </a>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="generation" aria-labelledby="generation-heading">
+      <div class="section-heading">
+        <h2 id="generation-heading">Motion Quality</h2>
+        <p>Text-conditioned motion ranges from individual actions to one continuous sequence under changing instructions.</p>
+      </div>
+      <div class="gallery" data-gallery="generation" data-label="Motion examples"></div>
+      <div class="subsection-heading">
+        <h3>Long-sequence streaming</h3>
+        <p>Four three-minute streams follow the same changing instructions. Playback starts at 3× speed.</p>
+      </div>
+      <div class="long-controls" id="long-controls" hidden>
+        <button class="button button-secondary" type="button" aria-controls="long-streams long-comparison">Play together</button>
+      </div>
+      <div class="long-prompt-timeline" id="long-prompts" role="group" aria-label="Previous, current, and next motion instructions" hidden>
+        <div class="long-prompt-track" aria-hidden="true"></div>
+        <p class="long-prompt-status" role="status"></p>
+      </div>
+      <div class="long-streams" id="long-streams">
+        <figure class="case-player long-stream">
+          <figcaption class="player-bar">FMS</figcaption>
+          <video controls muted playsinline preload="none" width="640" height="480" poster="assets/videos/long-sequence-fms.jpg" aria-label="FMS continuous streaming">
+            <source src="assets/videos/long-sequence-fms.mp4" type="video/mp4">
+            <track kind="captions" src="assets/captions/long-sequence.vtt" srclang="en" label="Motion instructions">
+          </video>
+        </figure>
+        <figure class="case-player long-stream">
+          <figcaption class="player-bar">ARDY</figcaption>
+          <video controls muted playsinline preload="none" width="640" height="480" poster="assets/videos/long-sequence-ardy.jpg" aria-label="ARDY continuous streaming">
+            <source src="assets/videos/long-sequence-ardy.mp4" type="video/mp4">
+            <track kind="captions" src="assets/captions/long-sequence.vtt" srclang="en" label="Motion instructions">
+          </video>
+        </figure>
+        <figure class="case-player long-stream">
+          <figcaption class="player-bar">BiBo</figcaption>
+          <video controls muted playsinline preload="none" width="640" height="480" poster="assets/videos/long-sequence-bibo.jpg" aria-label="BiBo continuous streaming">
+            <source src="assets/videos/long-sequence-bibo.mp4" type="video/mp4">
+            <track kind="captions" src="assets/captions/long-sequence.vtt" srclang="en" label="Motion instructions">
+          </video>
+        </figure>
+        <figure class="case-player long-stream">
+          <figcaption class="player-bar">CMDM</figcaption>
+          <video controls muted playsinline preload="none" width="640" height="480" poster="assets/videos/long-sequence-cmdm.jpg" aria-label="CMDM continuous streaming">
+            <source src="assets/videos/long-sequence-cmdm.mp4" type="video/mp4">
+            <track kind="captions" src="assets/captions/long-sequence.vtt" srclang="en" label="Motion instructions">
+          </video>
+        </figure>
+      </div>
+      <figure class="case-player" id="long-comparison" hidden>
+        <figcaption class="player-bar"><span>Synchronized comparison</span><span>3× playback</span></figcaption>
+        <video controls muted playsinline preload="none" aria-label="Synchronized 3× comparison of FMS, ARDY, BiBo, and CMDM">
+          <track kind="captions" src="assets/captions/long-sequence-3x.vtt" srclang="en" label="Motion instructions">
+        </video>
+      </figure>
+    </section>
+
+    <section class="section section-tinted" id="control" aria-labelledby="control-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Spatial control</p>
+          <h2 id="control-heading">Control</h2>
+          <p>Orange markers show the supplied spatial targets. Close-ups compare those targets with the generated joints at the same frame.</p>
+        </div>
+        <div class="gallery" data-gallery="control" data-label="Spatial-control examples"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="interaction" aria-labelledby="interaction-heading">
+      <div class="section-heading">
+        <h2 id="interaction-heading">Interaction</h2>
+        <p>The streaming model adapts to surrounding geometry and moving partners.</p>
+      </div>
+      <div class="subsection-heading">
+        <h3>Human–scene interaction</h3>
+      </div>
+      <div class="gallery" data-gallery="scene" data-label="Human–scene examples"></div>
+      <div class="subsection-heading people-heading">
+        <h3>Human–human interaction</h3>
+        <p>Gray identifies the observed partner in reaction examples. Blue and gold identify the two generated participants in joint generation.</p>
+      </div>
+      <div class="gallery" data-gallery="human" data-label="Human–human examples"></div>
+    </section>
+
+    <noscript><p class="wrap">Enable JavaScript to choose examples in the galleries.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <div>
+        <a class="wordmark" href="#top">FMS</a>
+        <p>Motion Streaming Needs Less History</p>
+      </div>
+      <a class="back-to-top" href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

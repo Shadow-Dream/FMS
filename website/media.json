@@ -1,0 +1,206 @@
+{
+  "generation": [
+    {
+      "id": "M008157",
+      "file": "jump-turn",
+      "label": "Jump and turn",
+      "dataset": "HumanML3D",
+      "prompt": "a person jumps forwards and turns right in mid air."
+    },
+    {
+      "id": "001533",
+      "file": "walk-crouch",
+      "label": "Walk and crouch",
+      "dataset": "HumanML3D",
+      "prompt": "person walks forward and crouches down."
+    },
+    {
+      "id": "M004180",
+      "file": "draw-leg-in",
+      "label": "Draw the leg inward",
+      "dataset": "HumanML3D",
+      "prompt": "a person balances on their right foot with their left leg stretched to the left, then brings their left leg close to their right foot."
+    },
+    {
+      "id": "004377",
+      "file": "crawl-forward",
+      "label": "Crawl forward",
+      "dataset": "HumanML3D",
+      "prompt": "a man gets on his hands and knees and crawls forward."
+    },
+    {
+      "id": "M011447",
+      "file": "squat-arms",
+      "label": "Squat and raise arms",
+      "dataset": "HumanML3D",
+      "prompt": "a person performs a squatting motion and lifts arms horizontally"
+    },
+    {
+      "id": "003149",
+      "file": "lateral-balance",
+      "label": "Swing the free leg",
+      "dataset": "HumanML3D",
+      "prompt": "a person standing on one foot holds their right hand up while moving their left foot in a side to side motion."
+    },
+    {
+      "id": "014295",
+      "file": "rise-from-knees",
+      "label": "Rise from hands and knees",
+      "dataset": "HumanML3D",
+      "prompt": "a person with their knees on the ground and their hands, gets up."
+    },
+    {
+      "id": "007102",
+      "file": "wave-both-hands",
+      "label": "Wave both hands",
+      "dataset": "HumanML3D",
+      "prompt": "a person has their left hand raised, waves their hand, raises both hands, and finally waves both hands."
+    },
+    {
+      "id": "2550.50–2553.60 s",
+      "file": "hour-stream-cartwheel-landing",
+      "label": "Cartwheel",
+      "dataset": "One-hour stream",
+      "prompt": "A person performs a cartwheel."
+    },
+    {
+      "id": "2013.20–2018.70 s",
+      "file": "hour-stream-jacks-steady",
+      "label": "Jumping jacks",
+      "dataset": "One-hour stream",
+      "prompt": "A person is doing jumping jacks."
+    },
+    {
+      "id": "Opening stream · 15.30–25.65 s",
+      "file": "boxing-stance-combination",
+      "label": "Boxing",
+      "dataset": "Continuous FMS stream",
+      "prompt": "A person takes a boxing stance, throws alternating punches, and follows with kicks.",
+      "detail": "One continuous excerpt at 1.25× playback."
+    }
+  ],
+  "control": [
+    {
+      "id": "000824",
+      "file": "dense-obstacle",
+      "label": "Pass under an obstacle",
+      "dataset": "Continuous joint targets",
+      "prompt": "A person runs, lowers to crawl under an obstacle, and continues."
+    },
+    {
+      "id": "000921",
+      "file": "sparse-laces",
+      "label": "Bend and stand",
+      "dataset": "Sparse joint keyframes",
+      "prompt": "A person bends to tie their laces, stands, and raises their arms."
+    },
+    {
+      "id": "010616",
+      "file": "dense-elbow-knee",
+      "label": "Alternate elbow to knee",
+      "dataset": "Continuous joint targets",
+      "prompt": "person brings right elbow to left knee, then left elbow to right knee, stands straight then bends at the knees a few times.",
+      "closeup": {
+        "file": "dense-elbow-knee-target-detail.png",
+        "time": 3.87
+      }
+    },
+    {
+      "id": "012716",
+      "file": "root-circle",
+      "label": "Jog in a circle",
+      "dataset": "Root trajectory",
+      "prompt": "a person continuously jogs counter clockwise.",
+      "closeup": {
+        "file": "root-circle-target-detail.png",
+        "time": 8.0
+      }
+    },
+    {
+      "id": "001152",
+      "file": "controlled-jump",
+      "label": "Bend and jump forward",
+      "dataset": "Continuous joint targets",
+      "prompt": "a person bends down and jumps forward",
+      "closeup": {
+        "file": "controlled-jump-target-detail.png",
+        "time": 4.63
+      }
+    },
+    {
+      "id": "007573",
+      "file": "full-body-elbow-squat-shared",
+      "label": "Lift the knees and squat",
+      "dataset": "Full-body keyframes",
+      "prompt": "A man lifts each knee to his elbow multiple times and then does a squat.",
+      "closeup": {
+        "file": "full-body-elbow-squat-target-detail.png",
+        "time": 8.9,
+        "pose": true
+      }
+    }
+  ],
+  "scene": [
+    {
+      "id": "full_lie_down_19:0-360",
+      "file": "sofa-lie",
+      "label": "Approach and lie down",
+      "dataset": "SAMP",
+      "detail": "Source 0–12 s",
+      "prompt": "A person walks to a sofa. A person sits and lies down."
+    },
+    {
+      "id": "full_lie_down_19:660-934",
+      "file": "sofa-stand",
+      "label": "Get up and walk away",
+      "dataset": "SAMP",
+      "detail": "Source 22–31.13 s",
+      "prompt": "A person lies down and then sits up. A person gets up and walks away."
+    },
+    {
+      "id": "2023-02-19@22-21-24::2023-02-19@22-21-24:F03",
+      "file": "walk-to-seat",
+      "label": "Walk around furniture and sit",
+      "dataset": "TRUMANS",
+      "prompt": "The person leaves the work surface, walks around the furniture and turns into position at the seat, bends the knees and leans forward to sit, then raises the torso and rests seated briefly with the hands near the thighs."
+    },
+    {
+      "id": "2023-02-13@22-02-46::2023-02-13@22-02-46_event_07",
+      "file": "reach-and-drink",
+      "label": "Reach and drink",
+      "dataset": "TRUMANS",
+      "prompt": "The person turns toward the cup, reaches with the right hand to lift it and bends the elbow to bring it to the mouth, tilts it upward to drink while standing, lowers the cup and extends the forearm forward to place it upright on the surface, withdraws and relaxes the arm as the recording ends."
+    }
+  ],
+  "human": [
+    {
+      "id": "1880_P1",
+      "file": "boxing",
+      "label": "Boxing response",
+      "dataset": "InterHuman",
+      "prompt": "both they are actively engaging in boxing, with one relentlessly attacking and the other responding with both offensive and defensive maneuvers."
+    },
+    {
+      "id": "868_P2",
+      "file": "fencing",
+      "label": "Fencing lunge",
+      "dataset": "InterHuman",
+      "prompt": "both people are doing fencing practice, attacking each other with their swords. during the practice, the first person make a short lunge and touches the tip of the sword to the top of the second's head."
+    },
+    {
+      "id": "G012T001A005R004_P2",
+      "file": "sweeping-kick",
+      "label": "Sweeping kick",
+      "dataset": "Inter-X",
+      "prompt": "Two people stand facing each other. One person steps forward and raises his/her right leg, performing a sweeping kick towards the side of the other person's left foot. As a result, the other person is kicked and ends up sitting on the ground to the right."
+    },
+    {
+      "id": "G015T004A022R012",
+      "file": "linked-arm-walk-remogen",
+      "label": "Walk while holding an arm",
+      "dataset": "Inter-X",
+      "prompt": "One person walks forward while holding the left arm of the other person with his/her right arm, and then they come to a stop. Afterward, they both release each other's arms simultaneously.",
+      "detail": "FMS and ReMoGen + FWSR each generate both participants after the shared observed prefix."
+    }
+  ]
+}

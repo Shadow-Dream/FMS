@@ -1,0 +1,82 @@
+{
+  "dataset": "samp",
+  "condition": "joint_scene",
+  "sampling": {
+    "commit": 3,
+    "levels": [
+      1,
+      201,
+      401,
+      601,
+      801
+    ],
+    "text_guidance": 12.5,
+    "control_guidance": 10.0,
+    "history_noise": 201,
+    "future_floor": 201,
+    "future": "stages",
+    "future_noise_std": 0.8
+  },
+  "evaluation": {
+    "tmr": "samp",
+    "fps": 10,
+    "prefix_frames": 30,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "each",
+    "control_targets": "reference_pelvis",
+    "fid_per_caption": true,
+    "retrieval_pool": 32,
+    "candidate_seed": 20261021
+  },
+  "training": {
+    "decoder": {
+      "epochs": 3000,
+      "batch_size": 64,
+      "learning_rate": 1e-05,
+      "warmup": 1000,
+      "rank": 16,
+      "batches": 37
+    },
+    "encoder": {
+      "epochs": 3000,
+      "batch_size": 64,
+      "learning_rate": 1e-05,
+      "warmup": 1000,
+      "rank": 16,
+      "batches": 37
+    },
+    "generator": {
+      "epochs": 3000,
+      "batch_size": 64,
+      "learning_rate": 1e-05,
+      "warmup": 2000,
+      "rank": 16,
+      "auxiliary_rate": 0.0001,
+      "mix": {
+        "samp": 32,
+        "hml": 32
+      },
+      "scene_dropout": 0.1,
+      "controls": "sparse",
+      "batches": 21
+    },
+    "pose": {
+      "epochs": 3000,
+      "batch_size": 1024,
+      "learning_rate": 0.0003,
+      "warmup": 1750,
+      "weight_decay": 0.01,
+      "batches": 35,
+      "minimum_rate": 0.05,
+      "selection_epoch": 500
+    }
+  },
+  "tto": {
+    "steps": 8,
+    "learning_rate": 0.08,
+    "objective": "pose",
+    "geometry": "xyz",
+    "cosine": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "dataset": "lingo",
+  "condition": "scene",
+  "sampling": {
+    "commit": 6,
+    "levels": [
+      1,
+      201,
+      401,
+      601,
+      801
+    ],
+    "text_guidance": 5.5,
+    "control_guidance": 5.5,
+    "history_noise": 401,
+    "future_floor": 201,
+    "future": "stages",
+    "future_noise_std": 1.0
+  },
+  "evaluation": {
+    "tmr": "hml",
+    "fps": 10,
+    "prefix_frames": 30,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "first",
+    "fid_per_caption": false,
+    "retrieval_pool": 32,
+    "candidate_seed": 20261021
+  },
+  "training": {
+    "decoder": {
+      "epochs": 1000,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 1000,
+      "rank": 16,
+      "batches": 107
+    },
+    "encoder": {
+      "epochs": 1000,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 1000,
+      "rank": 16,
+      "batches": 107
+    },
+    "generator": {
+      "epochs": 500,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 500,
+      "rank": 64,
+      "auxiliary_rate": 0.0002,
+      "batches": 50,
+      "condition_rate": 0.0001,
+      "precision": "bf16",
+      "scene_dropout": 0.1,
+      "goal_dropout": 0.15,
+      "controls": "scene",
+      "train_projection": true,
+      "spatial_epochs": null
+    }
+  },
+  "scene": {
+    "goal_axes": [
+      0,
+      2
+    ],
+    "geometry": "lingo",
+    "full_attention": false
+  },
+  "tto": {
+    "steps": 16,
+    "learning_rate": 0.025,
+    "objective": "scene",
+    "geometry": "fk",
+    "root_weight": 100,
+    "scene_weight": 0
+  }
+}

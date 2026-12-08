@@ -1,0 +1,21 @@
+{
+  "dataset": "interhuman",
+  "records": [
+    {
+      "dataset": "interhuman",
+      "id": "example_pair001",
+      "split": "train",
+      "start": 0,
+      "end": 90,
+      "effective_frames": 90,
+      "motion": "motions/example_pair001.npy",
+      "captions": [
+        "Two people walk toward one another."
+      ],
+      "role_captions": [
+        "A person walks forward toward a partner.",
+        "A person steps slowly to meet a partner."
+      ]
+    }
+  ]
+}

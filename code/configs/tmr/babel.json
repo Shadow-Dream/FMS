@@ -1,0 +1,21 @@
+{
+  "dataset": "babel",
+  "objective": "alignment",
+  "epochs": 1500,
+  "batch_size": 1024,
+  "microbatch_size": 256,
+  "learning_rate": 0.00001,
+  "weight_decay": 0.0,
+  "gradient_clip": 1.0,
+  "alignment": {
+    "minimum_hml_frames": 57,
+    "minimum_babel_frames": 12,
+    "babel_probability": 0.5,
+    "alternate_probability": 0.5,
+    "short_probability": 0.5,
+    "short_frames": 90,
+    "sampling_seed_offset": 140511
+  },
+  "schedule": {"kind": "warmup_then_cosine", "epochs": 3000, "warmup_updates": 2000},
+  "validation": {"selection": "last"}
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "samp",
+  "records": [
+    {
+      "dataset": "samp",
+      "id": "example_chair_001_seg0",
+      "split": "train",
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_chair_001.npy",
+      "scene": "scenes/example_chair_001.npz",
+      "captions": [
+        "A person walks forward across the room.",
+        "The person takes steady steps forward.",
+        "A person advances straight ahead at a calm pace.",
+        "The individual moves forward in the room.",
+        "A person steps forward smoothly.",
+        "The person walks straight ahead without turning."
+      ]
+    }
+  ]
+}

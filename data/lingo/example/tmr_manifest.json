@@ -1,0 +1,19 @@
+{
+  "dataset": "lingo",
+  "rest_geometry": "rest_geometry.npz",
+  "records": [
+    {
+      "dataset": "lingo",
+      "id": "example_seg00001",
+      "split": "train",
+      "start": 30,
+      "end": 90,
+      "history_start": 0,
+      "clock_start": 30,
+      "motion": "motions/example_seg00001.npy",
+      "captions": [
+        "walk forward toward the desk"
+      ]
+    }
+  ]
+}

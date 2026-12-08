@@ -1,0 +1,23 @@
+{
+  "dataset": "trumans",
+  "rest_geometry": "rest_geometry.npz",
+  "records": [
+    {
+      "dataset": "trumans",
+      "id": "example_rec001_000",
+      "recording": "example_rec001",
+      "split": "train",
+      "start": 0,
+      "end": 90,
+      "motion": "tmr_positions/example_rec001.npy",
+      "captions": [
+        "A person walks forward across the room.",
+        "The person takes steady steps forward.",
+        "A person advances straight ahead at a calm pace.",
+        "The individual moves forward in the room.",
+        "A person steps forward smoothly.",
+        "The person walks straight ahead without turning."
+      ]
+    }
+  ]
+}

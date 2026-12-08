@@ -1,0 +1,27 @@
+{
+  "dataset": "hml",
+  "records": [
+    {
+      "dataset": "hml",
+      "id": "example_000000",
+      "split": "train",
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_000000.npy",
+      "captions": [
+        "A person walks forward at a steady pace."
+      ]
+    },
+    {
+      "dataset": "hml",
+      "id": "example_000000",
+      "split": "test",
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_000000.npy",
+      "captions": [
+        "A person walks forward at a steady pace."
+      ]
+    }
+  ]
+}

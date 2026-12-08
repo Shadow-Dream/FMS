@@ -1,0 +1,10 @@
+{
+  "dataset": "lingo",
+  "initialize_from": "hml",
+  "normalization": "keep",
+  "learning_rate": 0.00001,
+  "precision": "bf16",
+  "window": {"crop": "strided", "minimum_train_frames": 1, "geometry": "lingo"},
+  "loss": {"negative_ceiling": 1.0, "fp32_loss": true},
+  "validation": {"minimum_frames": 1, "batch_size": 32}
+}

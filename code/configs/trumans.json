@@ -1,0 +1,84 @@
+{
+  "dataset": "trumans",
+  "condition": "scene",
+  "sampling": {
+    "commit": 6,
+    "levels": [
+      1,
+      201,
+      401,
+      601,
+      801
+    ],
+    "text_guidance": 2.5,
+    "control_guidance": 2.5,
+    "history_noise": 201,
+    "future_floor": 201,
+    "future": "stages",
+    "future_noise_std": 1.0
+  },
+  "evaluation": {
+    "tmr": "trumans",
+    "fps": 10,
+    "prefix_frames": 30,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "references",
+    "fid_per_caption": false,
+    "retrieval_pool": 32,
+    "candidate_seed": 20261021,
+    "geometry": "fk"
+  },
+  "training": {
+    "decoder": {
+      "epochs": 3000,
+      "batch_size": 64,
+      "learning_rate": 1e-05,
+      "warmup": 1000,
+      "rank": 16,
+      "articulated": true,
+      "batches": 43
+    },
+    "encoder": {
+      "epochs": 3000,
+      "batch_size": 64,
+      "learning_rate": 1e-05,
+      "warmup": 1000,
+      "rank": 16,
+      "batches": 43
+    },
+    "generator": {
+      "epochs": 1500,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 500,
+      "rank": 64,
+      "auxiliary_rate": 0.0002,
+      "batches": 20,
+      "condition_rate": 0.0001,
+      "precision": "bf16",
+      "scene_dropout": 0.1,
+      "goal_dropout": 0.15,
+      "controls": "scene",
+      "train_projection": false,
+      "spatial_epochs": null
+    }
+  },
+  "scene": {
+    "goal_axes": [
+      0,
+      1,
+      2
+    ],
+    "geometry": "trumans",
+    "full_attention": true
+  },
+  "tto": {
+    "steps": 16,
+    "learning_rate": 0.025,
+    "objective": "scene",
+    "geometry": "fk",
+    "root_weight": 0,
+    "scene_weight": 500
+  }
+}

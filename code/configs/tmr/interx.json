@@ -1,0 +1,14 @@
+{
+  "dataset": "interx",
+  "objective": "paired_contrastive",
+  "first_sampling_epoch": 1,
+  "shuffle": "torch",
+  "sort_by_length": false,
+  "epochs": 500,
+  "weight_decay": 0.00002,
+  "gradient_clip": 1.0,
+  "precision": "bf16",
+  "window": {"crop": "strided", "minimum_train_frames": 1},
+  "schedule": {"kind": "cosine_with_warmup", "epochs": 3000, "warmup_epochs": 10},
+  "validation": {"every": 10, "sort_by_length": false, "selection": 1}
+}

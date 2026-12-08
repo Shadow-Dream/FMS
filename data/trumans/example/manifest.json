@@ -1,0 +1,89 @@
+{
+  "dataset": "trumans",
+  "rest_geometry": "rest_geometry.npz",
+  "records": [
+    {
+      "dataset": "trumans",
+      "id": "example_rec001",
+      "split": "train",
+      "training_stages": [
+        "decoder",
+        "encoder"
+      ],
+      "peak_frames": [],
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_rec001.npy"
+    },
+    {
+      "dataset": "trumans",
+      "id": "example_rec001:event00:0-90",
+      "split": "train",
+      "training_stages": [
+        "generator"
+      ],
+      "start": 0,
+      "end": 90,
+      "clock_start": 0,
+      "motion": "motions/example_rec001.npy",
+      "scene": "scenes/example_scene.npz",
+      "scene_tracks": "scene_tracks/example_rec001.npz",
+      "goal_binding": {
+        "world": [
+          0.0,
+          0.9368813037872314,
+          0.7120000123977661
+        ]
+      },
+      "captions": [
+        "A person walks forward across the room.",
+        "The person takes steady steps forward.",
+        "A person advances straight ahead at a calm pace.",
+        "The individual moves forward in the room.",
+        "A person steps forward smoothly.",
+        "The person walks straight ahead without turning."
+      ]
+    },
+    {
+      "dataset": "trumans",
+      "id": "example_rec001::event00",
+      "split": "test",
+      "start": 0,
+      "end": 90,
+      "clock_start": 0,
+      "motion": "motions/example_rec001.npy",
+      "scene": "scenes/example_scene.npz",
+      "scene_tracks": "scene_tracks/example_rec001.npz",
+      "goal_binding": {
+        "world": [
+          0.0,
+          0.9368813037872314,
+          0.7120000123977661
+        ]
+      },
+      "captions": [
+        "A person walks forward across the room.",
+        "The person takes steady steps forward.",
+        "A person advances straight ahead at a calm pace.",
+        "The individual moves forward in the room.",
+        "A person steps forward smoothly.",
+        "The person walks straight ahead without turning."
+      ],
+      "targets": [
+        {
+          "frame": 89,
+          "joint": 0,
+          "position": [
+            0.0,
+            0.9368813037872314,
+            0.7120000123977661
+          ],
+          "axes": [
+            0,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

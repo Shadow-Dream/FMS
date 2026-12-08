@@ -1,0 +1,9 @@
+{
+  "dataset": "trumans",
+  "first_sampling_epoch": 1,
+  "sort_by_length": false,
+  "batch_size": 32,
+  "window": {"crop": "full", "minimum_train_frames": 1},
+  "loss": {"negative_ceiling": 1.0},
+  "validation": {"first_epoch": true, "sort_by_length": false, "captions": 6, "selection": "mean"}
+}

@@ -1,0 +1,54 @@
+{
+  "dataset": "babel",
+  "bone_offsets": "bone_offsets.npy",
+  "records": [
+    {
+      "dataset": "babel",
+      "id": "example_train",
+      "split": "train",
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_train.npy",
+      "captions": [
+        "walk forward"
+      ],
+      "instructions": [
+        {
+          "start": 0,
+          "end": 45,
+          "text": "walk forward"
+        },
+        {
+          "start": 45,
+          "end": 90,
+          "text": "stop and stand"
+        }
+      ]
+    },
+    {
+      "dataset": "babel",
+      "id": "example_stream",
+      "split": "test",
+      "start": 0,
+      "end": 90,
+      "motion": "example_stream_reference.npy",
+      "reference_xyz": true,
+      "control": "example_stream_control.npz",
+      "captions": [
+        "walk forward"
+      ],
+      "instructions": [
+        {
+          "start": 0,
+          "end": 45,
+          "text": "walk forward"
+        },
+        {
+          "start": 45,
+          "end": 90,
+          "text": "stop and stand"
+        }
+      ]
+    }
+  ]
+}

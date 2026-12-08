@@ -1,0 +1,14 @@
+/.venv/
+/data/upstream/
+/data/fms-data/
+/prepared/
+/ckpt
+/runs/
+/predictions/
+/outputs/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.so
+__pycache__/

@@ -1,0 +1,14 @@
+torch
+torchvision
+numpy
+scipy
+transformers
+tokenizers
+huggingface-hub
+safetensors
+einops
+diffusers
+sentence-transformers
+ftfy
+regex
+clip @ git+https://github.com/openai/CLIP.git

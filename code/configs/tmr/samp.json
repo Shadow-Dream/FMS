@@ -1,0 +1,17 @@
+{
+  "dataset": "samp",
+  "initialize_from": "hml",
+  "normalization": "refit",
+  "epochs": 3000,
+  "learning_rate": 0.00001,
+  "gradient_clip": 1.0,
+  "window": {"minimum_crop_frames": 60},
+  "schedule": {
+    "kind": "warmup_then_cosine",
+    "epochs": 3000,
+    "warmup_ratio": 0.05,
+    "warmup_offset": 1,
+    "minimum_ratio": 0.01
+  },
+  "validation": {"every": 25, "captions": 6, "selection": "mean"}
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "future-driven-motion-streaming"
+version = "0.1.0"
+description = "Future-driven Motion Streaming (FMS) for motion generation, spatial control, and human-scene/human-human interaction"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "torch>=2.6,<3",
+    "diffusers==0.31.0",
+    "transformers==4.46.3",
+    "safetensors==0.4.3",
+    "sentence-transformers==3.2.1",
+    "huggingface-hub==0.36.2",
+]
+
+[project.scripts]
+fms = "fms.__main__:main"
+
+[tool.setuptools]
+packages = [
+    "fms",
+    "fms.a3vae",
+    "fms.adaptation",
+    "fms.adaptation.scene",
+    "fms.configs",
+    "fms.dfot",
+    "fms.evaluation",
+    "fms.motion",
+    "fms.tmr",
+    "fms.tmr.encoders",
+]
+
+[tool.setuptools.package-dir]
+fms = "code/fms"
+"fms.configs" = "code/configs"
+
+[tool.setuptools.package-data]
+"fms.configs" = ["*.json", "tmr/*.json"]

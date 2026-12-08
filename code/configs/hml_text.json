@@ -1,0 +1,34 @@
+{
+  "dataset": "hml",
+  "condition": "motion",
+  "sampling": {
+    "commit": 3,
+    "levels": [
+      1,
+      201,
+      401,
+      601,
+      801
+    ],
+    "text_guidance": 7.5,
+    "control_guidance": 7.5,
+    "history_noise": 201,
+    "future_floor": 1,
+    "future": "stages",
+    "future_noise_std": 1.0,
+    "latest_history_noise": -1
+  },
+  "evaluation": {
+    "tmr": "hml",
+    "fps": 10,
+    "prefix_frames": 30,
+    "continuation_frames": 300,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "first",
+    "fid_per_caption": false,
+    "retrieval_pool": 32,
+    "candidate_seed": 20261021
+  },
+  "tto": {}
+}

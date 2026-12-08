@@ -1,0 +1,5 @@
+{
+  "dataset": "hml",
+  "window": {"minimum_train_frames": 57},
+  "loss": {"negative_ceiling": 1.0}
+}

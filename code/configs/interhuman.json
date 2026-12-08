@@ -1,0 +1,85 @@
+{
+  "dataset": "interhuman",
+  "condition": "partner",
+  "sampling": {
+    "commit": 9,
+    "levels": [
+      1,
+      101,
+      201,
+      301,
+      401,
+      501,
+      601,
+      701,
+      801,
+      901
+    ],
+    "text_guidance": 7.5,
+    "control_guidance": 0.0,
+    "history_noise": 201,
+    "future_floor": 401,
+    "future": "interpolated",
+    "future_noise_std": 1.0,
+    "bins": 5
+  },
+  "evaluation": {
+    "tmr": "interhuman",
+    "fps": 10,
+    "prefix_frames": 30,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "first",
+    "fid_per_caption": false,
+    "retrieval_pool": 32,
+    "candidate_seed": 20261021,
+    "paired": true,
+    "conditioning_text": "interaction"
+  },
+  "training": {
+    "decoder": {
+      "epochs": 1000,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 250,
+      "rank": 16,
+      "batches": 95
+    },
+    "encoder": {
+      "epochs": 1000,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 250,
+      "rank": 16,
+      "batches": 95
+    },
+    "generator": {
+      "epochs": 150,
+      "batch_size": 256,
+      "learning_rate": 3e-05,
+      "warmup": 100,
+      "rank": 256,
+      "batches": 48,
+      "initialize": "interx",
+      "generated_history_fraction": 0.5,
+      "individual_caption_probability": 0.5,
+      "controls": "mixed",
+      "control_probability": 0.5,
+      "retention_weight": 10.0,
+      "motion_objective": {
+        "uniform_t_fraction": 0.5,
+        "min_alpha_bar": 0.2,
+        "weights": {
+          "position": 1.0,
+          "velocity": 30.0,
+          "bone": 10.0,
+          "foot": 30.0,
+          "distance_map": 3.0,
+          "affinity": 3.0,
+          "relative_root": 1.0,
+          "relative_heading": 0.01
+        }
+      }
+    }
+  }
+}

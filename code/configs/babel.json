@@ -1,0 +1,202 @@
+{
+  "dataset": "babel",
+  "condition": "timing",
+  "training_order": ["timing", "replay", "paired_replay"],
+  "sampling": {
+    "commit": 3,
+    "levels": [
+      1,
+      201,
+      401,
+      601,
+      801
+    ],
+    "text_guidance": 7.5,
+    "control_guidance": 7.5,
+    "history_noise": 201,
+    "future_floor": 401,
+    "future": "stages",
+    "future_noise_std": 1.0,
+    "rescale": 0.0,
+    "latest_history_noise": -1,
+    "switch_conditioning": false,
+    "stabilize_stance": false,
+    "retained_weight": 0.0,
+    "ddim_graph_rounds": 1,
+    "text_graph_token_limit": 64
+  },
+  "text_only_sampling": {
+    "history_noise": 521,
+    "stabilize_stance": true,
+    "retained_weight": 0.75,
+    "ddim_graph_rounds": 2,
+    "lower_toe_contacts": false,
+    "future": "interpolated",
+    "bins": 5,
+    "future_floor": 301
+  },
+  "text_profiles": {
+    "control": {},
+    "reweighted": {
+      "sampling": {
+        "balance_text_attention": true,
+        "reweight_blocks": "all",
+        "reweight_alpha": 1.2,
+        "reweight_branch": "delta_only",
+        "reweight_min_level": 2,
+        "lte_window": 8,
+        "lte_beta": 0.72,
+        "lte_exact_ema": true,
+        "retained_weight": 0.0,
+        "latest_history_noise": 521,
+        "text_guidance_by_level": {
+          "1": 0.0,
+          "76": 2.0,
+          "151": 5.4,
+          "226": 6.4,
+          "301": 8.0
+        },
+        "rescale": 0.68,
+        "rescale_mode": "causal",
+        "steer_with_current_history": true,
+        "renoise_forecast_after_text": true,
+        "clamp_timing": true
+      }
+    },
+    "trained": {
+      "requires_weights": true
+    }
+  },
+  "evaluation": {
+    "tmr": "babel",
+    "fps": 10,
+    "prefix_frames": 0,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "first",
+    "fid_per_caption": false,
+    "retrieval_pool": 32,
+    "candidate_seed": 1234,
+    "window_frames": 300,
+    "window_stride": 150,
+    "transition_frames": 90
+  },
+  "training": {
+    "timing": {
+      "epochs": 500,
+      "schedule_epochs": 3000,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 2000,
+      "auxiliary_rate": 0.0001,
+      "repeat": 3,
+      "precision": "bf16",
+      "mix": {
+        "hml": 256
+      },
+      "controls": "mixed",
+      "snr_cap": 5
+    },
+    "replay": {
+      "epochs": 500,
+      "schedule_epochs": 3000,
+      "batch_size": 256,
+      "learning_rate": 2e-06,
+      "warmup": 2000,
+      "ema_decay": 0.999,
+      "ema_start": 200,
+      "precision": "bf16",
+      "replay_dataset": "hml",
+      "window_modes": ["switch", "action"],
+      "history_tokens": [5, 10],
+      "history_probabilities": [0.75, 0.25],
+      "controls": "mixed",
+      "initialize": "timing",
+      "snr_cap": 5
+    },
+    "paired_replay": {
+      "initialize": "replay",
+      "epochs": 500,
+      "schedule_epochs": 3000,
+      "batch_size": 256,
+      "learning_rate": 2e-06,
+      "warmup": 2000,
+      "ema_decay": 0.999,
+      "ema_start": 200,
+      "precision": "bf16",
+      "replay_dataset": "hml",
+      "window_modes": ["paired", "switch", "action"],
+      "previous_future_tokens": 5,
+      "history_tokens": [5, 10],
+      "history_probabilities": [0.75, 0.25],
+      "controls": "mixed",
+      "snr_cap": 5,
+      "average": 0.5
+    },
+    "closed_loop": {
+      "initialize": "replay",
+      "epochs": 500,
+      "schedule_epochs": 3000,
+      "batch_size": 256,
+      "learning_rate": 2e-06,
+      "warmup": 2000,
+      "fused_adam": true,
+      "ema_decay": 0.999,
+      "snr_cap": 5,
+      "rollout_depth": 5,
+      "rollout_fraction": 0.125,
+      "control_fraction": 0.35,
+      "cold_fraction": 0.125,
+      "plan_consistency": 0.25,
+      "leg_reference": "humanml",
+      "replay_dataset": "hml",
+      "sampling": {
+        "text_guidance": 6.5,
+        "history_noise": 601,
+        "future_floor": 401,
+        "retained_weight": 0.75,
+        "levels": [
+          1,
+          201,
+          401,
+          601,
+          801
+        ],
+        "future": "stages"
+      },
+      "restore_conditioning": true
+    },
+    "text_alignment": {
+      "initialize": "closed_loop",
+      "epochs": 500,
+      "schedule_epochs": 3000,
+      "batch_size": 256,
+      "learning_rate": 2e-05,
+      "warmup": 2000,
+      "ema_decay": 0.999,
+      "label_weight": 0.5
+    }
+  },
+  "tto": {
+    "steps": 6,
+    "learning_rate": 0.06,
+    "objective": "motion",
+    "geometry": "retargeted_xyz",
+    "initial_steps": 4,
+    "graph_step_interval": 1
+  },
+  "pose_projection": {
+    "joints": [
+      0,
+      10,
+      11,
+      15,
+      20,
+      21
+    ],
+    "iterations": 48,
+    "rms_tolerance": 0.0025,
+    "max_target_error": 0.01
+  },
+  "body_reference": "humanml"
+}

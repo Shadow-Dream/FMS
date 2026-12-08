@@ -1,0 +1,214 @@
+{
+  "dataset": "samp",
+  "records": [
+    {
+      "dataset": "samp",
+      "id": "example_chair_001_seg0",
+      "split": "train",
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_chair_001.npy",
+      "scene": "scenes/example_chair_001.npz",
+      "captions": [
+        "A person walks forward across the room.",
+        "The person takes steady steps forward.",
+        "A person advances straight ahead at a calm pace.",
+        "The individual moves forward in the room.",
+        "A person steps forward smoothly.",
+        "The person walks straight ahead without turning."
+      ]
+    },
+    {
+      "dataset": "samp",
+      "id": "example_chair_001_seg1",
+      "split": "test",
+      "start": 0,
+      "end": 90,
+      "motion": "motions/example_chair_001.npy",
+      "scene": "scenes/example_chair_001.npz",
+      "goal": [
+        0.0,
+        0.9368813037872314,
+        0.7120000123977661
+      ],
+      "pelvis_trajectory": [
+        {
+          "frame": 30,
+          "position": [
+            0.0,
+            0.9399999976158142,
+            0.24000000953674316
+          ]
+        },
+        {
+          "frame": 33,
+          "position": [
+            0.0,
+            0.9488167762756348,
+            0.2639999985694885
+          ]
+        },
+        {
+          "frame": 36,
+          "position": [
+            0.0,
+            0.954265832901001,
+            0.2880000174045563
+          ]
+        },
+        {
+          "frame": 39,
+          "position": [
+            0.0,
+            0.954265832901001,
+            0.31200000643730164
+          ]
+        },
+        {
+          "frame": 42,
+          "position": [
+            0.0,
+            0.9488167762756348,
+            0.3360000252723694
+          ]
+        },
+        {
+          "frame": 45,
+          "position": [
+            0.0,
+            0.9399999976158142,
+            0.36000001430511475
+          ]
+        },
+        {
+          "frame": 48,
+          "position": [
+            0.0,
+            0.9311832189559937,
+            0.3840000033378601
+          ]
+        },
+        {
+          "frame": 51,
+          "position": [
+            0.0,
+            0.9257341623306274,
+            0.40800002217292786
+          ]
+        },
+        {
+          "frame": 54,
+          "position": [
+            0.0,
+            0.9257341623306274,
+            0.4320000112056732
+          ]
+        },
+        {
+          "frame": 57,
+          "position": [
+            0.0,
+            0.9311832189559937,
+            0.45600003004074097
+          ]
+        },
+        {
+          "frame": 60,
+          "position": [
+            0.0,
+            0.9399999976158142,
+            0.48000001907348633
+          ]
+        },
+        {
+          "frame": 63,
+          "position": [
+            0.0,
+            0.9488167762756348,
+            0.5040000081062317
+          ]
+        },
+        {
+          "frame": 66,
+          "position": [
+            0.0,
+            0.954265832901001,
+            0.527999997138977
+          ]
+        },
+        {
+          "frame": 69,
+          "position": [
+            0.0,
+            0.954265832901001,
+            0.5520000457763672
+          ]
+        },
+        {
+          "frame": 72,
+          "position": [
+            0.0,
+            0.9488167762756348,
+            0.5760000348091125
+          ]
+        },
+        {
+          "frame": 75,
+          "position": [
+            0.0,
+            0.9399999976158142,
+            0.6000000238418579
+          ]
+        },
+        {
+          "frame": 78,
+          "position": [
+            0.0,
+            0.9311832189559937,
+            0.6240000128746033
+          ]
+        },
+        {
+          "frame": 81,
+          "position": [
+            0.0,
+            0.9257341623306274,
+            0.6480000019073486
+          ]
+        },
+        {
+          "frame": 84,
+          "position": [
+            0.0,
+            0.9257341623306274,
+            0.6720000505447388
+          ]
+        },
+        {
+          "frame": 87,
+          "position": [
+            0.0,
+            0.9311832189559937,
+            0.6960000395774841
+          ]
+        },
+        {
+          "frame": 89,
+          "position": [
+            0.0,
+            0.9368813037872314,
+            0.7120000123977661
+          ]
+        }
+      ],
+      "captions": [
+        "A person walks forward across the room.",
+        "The person takes steady steps forward.",
+        "A person advances straight ahead at a calm pace.",
+        "The individual moves forward in the room.",
+        "A person steps forward smoothly.",
+        "The person walks straight ahead without turning."
+      ]
+    }
+  ]
+}

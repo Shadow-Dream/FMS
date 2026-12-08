@@ -1,0 +1,41 @@
+{
+  "objective": "position_posterior",
+  "seed": 1234,
+  "first_sampling_epoch": 0,
+  "shuffle": "numpy",
+  "sort_by_length": true,
+  "workers": 4,
+  "epochs": 100,
+  "batch_size": 256,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_clip": null,
+  "precision": "fp32",
+  "normalization": "fit",
+  "minimum_std": 0.000001,
+  "window": {
+    "crop": "rounded",
+    "max_frames": 300,
+    "minimum_train_frames": 60,
+    "minimum_crop_frames": 1
+  },
+  "loss": {
+    "sentence_encoder": "minilm",
+    "negative_threshold": 0.85,
+    "temperature": 0.1,
+    "reconstruction_weight": 1.0,
+    "kl_weight": 0.00001,
+    "latent_weight": 0.00001,
+    "contrastive_weight": 0.1
+  },
+  "validation": {
+    "every": 5,
+    "batch_size": 32,
+    "sort_by_length": true,
+    "seed": 20261021,
+    "minimum_frames": 60,
+    "candidates": 32,
+    "captions": 1,
+    "selection": 3
+  }
+}

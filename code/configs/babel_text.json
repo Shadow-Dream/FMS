@@ -1,0 +1,63 @@
+{
+  "dataset": "babel",
+  "condition": "timing",
+  "sampling": {
+    "commit": 3,
+    "levels": [
+      1,
+      201,
+      401,
+      601,
+      801
+    ],
+    "text_guidance": 7.5,
+    "control_guidance": 7.5,
+    "history_noise": 521,
+    "latest_history_noise": 521,
+    "future": "interpolated",
+    "bins": 5,
+    "future_floor": 301,
+    "future_noise_std": 1.0,
+    "switch_conditioning": false,
+    "stabilize_stance": true,
+    "retained_weight": 0.0,
+    "ddim_graph_rounds": 2,
+    "text_graph_token_limit": 64,
+    "lower_toe_contacts": false,
+    "balance_text_attention": true,
+    "reweight_blocks": "all",
+    "reweight_alpha": 1.2,
+    "reweight_branch": "delta_only",
+    "reweight_min_level": 2,
+    "lte_window": 8,
+    "lte_beta": 0.72,
+    "lte_exact_ema": true,
+    "text_guidance_by_level": {
+      "1": 0.0,
+      "76": 2.0,
+      "151": 5.4,
+      "226": 6.4,
+      "301": 8.0
+    },
+    "rescale": 0.68,
+    "rescale_mode": "causal",
+    "steer_with_current_history": true,
+    "renoise_forecast_after_text": true,
+    "clamp_timing": true
+  },
+  "evaluation": {
+    "tmr": "babel",
+    "fps": 10,
+    "prefix_frames": 0,
+    "max_frames": 300,
+    "min_frames": 60,
+    "captions": "first",
+    "fid_per_caption": false,
+    "retrieval_pool": 32,
+    "candidate_seed": 1234,
+    "window_frames": 300,
+    "window_stride": 150,
+    "transition_frames": 90
+  },
+  "tto": {}
+}

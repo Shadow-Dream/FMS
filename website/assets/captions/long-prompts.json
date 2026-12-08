@@ -1,0 +1,122 @@
+[
+  {
+    "start": 0,
+    "label": "Walking",
+    "prompt": "A person walks forward at a normal pace."
+  },
+  {
+    "start": 10,
+    "label": "Standing still",
+    "prompt": "A person is standing still."
+  },
+  {
+    "start": 14,
+    "label": "Waving",
+    "prompt": "A person raises both arms high and waves from side to side."
+  },
+  {
+    "start": 17,
+    "label": "Standing still",
+    "prompt": "A person is standing still."
+  },
+  {
+    "start": 20,
+    "label": "Boxing",
+    "prompt": "A person is boxing."
+  },
+  {
+    "start": 22,
+    "label": "Alternating punches",
+    "prompt": "A person throws alternating left and right punches."
+  },
+  {
+    "start": 30,
+    "label": "Squatting",
+    "prompt": "A person squats."
+  },
+  {
+    "start": 42,
+    "label": "Clapping",
+    "prompt": "A person claps his hands."
+  },
+  {
+    "start": 52,
+    "label": "Crawling",
+    "prompt": "A person gets on all fours and crawls straight forward."
+  },
+  {
+    "start": 68,
+    "label": "Getting up",
+    "prompt": "A person gets up from the floor and stands still."
+  },
+  {
+    "start": 74,
+    "label": "Walking",
+    "prompt": "A person walks forward at a normal pace."
+  },
+  {
+    "start": 90,
+    "label": "Cartwheel",
+    "prompt": "A person performs a cartwheel."
+  },
+  {
+    "start": 96,
+    "label": "High kick",
+    "prompt": "A person kicks one leg high into the air."
+  },
+  {
+    "start": 104,
+    "label": "Kneeling",
+    "prompt": "A person gets down on their knees."
+  },
+  {
+    "start": 112,
+    "label": "Sitting cross-legged",
+    "prompt": "A person sits cross-legged on the floor."
+  },
+  {
+    "start": 119,
+    "label": "Standing up",
+    "prompt": "A person rises from the floor to stand."
+  },
+  {
+    "start": 125,
+    "label": "Running",
+    "prompt": "A person runs forward quickly."
+  },
+  {
+    "start": 138,
+    "label": "Jumping jacks",
+    "prompt": "A person does jumping jacks."
+  },
+  {
+    "start": 142,
+    "label": "Side stretches",
+    "prompt": "A person stretches their torso from side to side."
+  },
+  {
+    "start": 150,
+    "label": "Side-step dance",
+    "prompt": "A person dances, stepping from side to side."
+  },
+  {
+    "start": 160,
+    "label": "Balancing on one foot",
+    "prompt": "A person balances on one foot."
+  },
+  {
+    "start": 168,
+    "label": "Turning",
+    "prompt": "A person turns in a full circle."
+  },
+  {
+    "start": 172,
+    "label": "Bowing",
+    "prompt": "A person bows deeply."
+  },
+  {
+    "start": 176,
+    "label": "Standing upright",
+    "prompt": "A person stands upright."
+  }
+]

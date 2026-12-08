@@ -1,0 +1,14 @@
+{
+  "dataset": "interhuman",
+  "objective": "paired_posterior",
+  "first_sampling_epoch": 1,
+  "shuffle": "torch",
+  "sort_by_length": false,
+  "epochs": 128,
+  "batch_size": 32,
+  "precision": "bf16",
+  "minimum_std": 0.0001,
+  "window": {"crop": "native_parent", "minimum_train_frames": 1},
+  "loss": {"sentence_encoder": "mpnet", "negative_threshold": 0.6},
+  "validation": {"every": 1, "batch_size": 64, "sort_by_length": false, "selection": 1}
+}

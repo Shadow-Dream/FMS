@@ -1,0 +1,54 @@
+{
+  "dataset": "lingo",
+  "rest_geometry": "rest_geometry.npz",
+  "records": [
+    {
+      "dataset": "lingo",
+      "id": "example_seg00001",
+      "split": "train",
+      "start": 30,
+      "end": 90,
+      "history_start": 0,
+      "clock_start": 30,
+      "motion": "motions/example_seg00001.npy",
+      "scene": "scenes/example_room.npz",
+      "captions": [
+        "walk forward toward the desk"
+      ]
+    },
+    {
+      "dataset": "lingo",
+      "id": "example_seg00001",
+      "split": "test",
+      "start": 0,
+      "end": 90,
+      "history_start": 0,
+      "clock_start": 0,
+      "motion": "motions/example_seg00001.npy",
+      "scene": "scenes/example_room.npz",
+      "goal": [
+        0.0,
+        0.0,
+        0.7120000123977661
+      ],
+      "captions": [
+        "walk forward toward the desk"
+      ],
+      "targets": [
+        {
+          "frame": 89,
+          "joint": 0,
+          "position": [
+            0.0,
+            0.9368813037872314,
+            0.7120000123977661
+          ],
+          "axes": [
+            0,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
